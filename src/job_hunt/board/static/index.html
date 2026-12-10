@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#232830">
+<title>Opportunities</title>
+<link rel="stylesheet" href="/vendor/phosphor.css">
+<link rel="stylesheet" href="/board.css">
+</head><body>
+<a class="skip" href="#jobs">Skip to the job list</a>
+<div class="shell" id="shell">
+<main class="main">
+ <header class="top"><h1>Opportunities</h1><p class="today" id="today"></p><a class="navlink" href="/profile">Profile</a></header>
+ <div class="problems" id="problems" role="alert" hidden></div>
+ <section class="firstrun" id="firstrun" aria-labelledby="ftitle" hidden></section>
+ <section class="welcome" id="welcome" aria-labelledby="wtitle" hidden></section>
+ <section class="needsbox" id="needsyou" aria-label="Needs you"></section>
+ <div class="box"><div class="cells">
+  <section class="cell apps" id="c-apps" aria-label="Applications sent"></section>
+  <section class="cell" id="c-needs" aria-label="In your jobs"></section>
+  <button type="button" class="cell" id="c-comps" data-cell="comps" aria-expanded="false" aria-controls="pane"></button>
+  <button type="button" class="cell" id="c-plats" data-cell="plats" aria-expanded="false" aria-controls="pane"></button>
+ </div></div>
+ <div id="jobs" tabindex="-1"></div>
+</main>
+<div class="side"><aside class="pane" id="pane" aria-labelledby="ptitle" inert>
+ <div class="phead"><span id="ptitle"></span><button type="button" class="x" id="close" aria-label="Close"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+ <div class="pbody" id="pbody"></div>
+</aside></div>
+</div>
+<div id="tip" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/timer.js"></script>
+<script src="/when.js"></script>
+<script src="/cards.js"></script>
+<script src="/applied.js"></script>
+<script src="/platforms.js"></script>
+<script src="/jobs.js"></script>
+<script src="/detail.js"></script>
+<script src="/comps.js"></script>
+<script src="/ui.js"></script>
+<script src="/multi.js"></script>
+<script src="/archive.js"></script>
+<script src="/needs.js"></script>
+<script src="/table.js"></script>
+<script src="/pane.js"></script>
+<script src="/home.js"></script>
+<script src="/app.js"></script>
+</body></html>

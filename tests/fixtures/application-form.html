@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Fixture application form</title></head>
+<body>
+<!-- A small stand-in for a Greenhouse form: plain inputs, a native select, a file input and a
+     react-select style combobox. A real submission is a GET, so it changes the page URL. -->
+<form id="application" action="" method="get">
+  <div class="field-wrapper"><label for="first_name">First Name*</label><input id="first_name" name="first_name" aria-required="true"></div>
+  <div class="field-wrapper"><label for="last_name">Last Name*</label><input id="last_name" name="last_name" aria-required="true"></div>
+  <div class="field-wrapper"><label for="email">Email*</label><input id="email" name="email" aria-required="true"></div>
+  <div class="field-wrapper"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+  <div class="field-wrapper"><label for="question_1">Why this role?*</label><textarea id="question_1" name="question_1" aria-required="true"></textarea></div>
+  <div class="field-wrapper"><label for="question_2">Notice period*</label>
+    <select id="question_2" name="question_2" required><option value="">Select...</option><option value="1">One month</option><option value="2">Two months</option></select></div>
+  <div class="field-wrapper"><label for="resume">Resume*</label><input id="resume" name="resume" type="file" aria-required="true"></div>
+  <div class="field-wrapper"><label for="question_3">Country*</label>
+    <div class="select__control"><input id="question_3" role="combobox" aria-required="true" autocomplete="off"></div>
+    <div id="question_3_menu" hidden></div></div>
+  <div class="field-wrapper"><label for="question_4">Optional country</label>
+    <div class="select__control"><input id="question_4" role="combobox" autocomplete="off"></div>
+    <div id="question_4_menu" hidden></div></div>
+  <div class="field-wrapper"><label for="question_5">Nationality*</label>
+    <div class="select__control"><input id="question_5" role="combobox" aria-required="true" autocomplete="off"></div>
+    <div id="question_5_menu" hidden></div></div>
+  <div class="field-wrapper"><button type="button" id="button_combo" role="combobox">Submit now</button></div>
+  <button type="submit" id="submit">Submit application</button>
+</form>
+<script>
+  for (const id of ['question_3', 'question_4', 'question_5']) {
+    const multi = id === 'question_5';
+    const input = document.getElementById(id);
+    const menu = document.getElementById(id + '_menu');
+    const control = input.parentElement;
+    input.addEventListener('input', () => {
+      menu.hidden = false;
+      menu.innerHTML = '';
+      for (const name of ['Croatia', 'Cyprus', 'Czech Republic']) {
+        if (!name.toLowerCase().startsWith(input.value.toLowerCase())) continue;
+        const opt = document.createElement('div');
+        opt.setAttribute('role', 'option');
+        opt.textContent = name;
+        opt.addEventListener('click', () => {
+          // question_5 behaves like Greenhouse's multi-select: one tag per pick, no single value.
+          // Picking a nationality that is already tagged changes nothing, like react-select.
+          if (multi && [...control.querySelectorAll('.select__multi-value__label')].some((t) => t.textContent === name)) return;
+          if (!multi) control.querySelector('.select__single-value')?.remove();
+          const shown = document.createElement('div');
+          shown.className = multi ? 'select__multi-value' : 'select__single-value';
+          if (multi) {
+            const label = document.createElement('div');
+            label.className = 'select__multi-value__label';
+            label.textContent = name;
+            shown.appendChild(label);
+          } else {
+            shown.textContent = name;
+          }
+          control.appendChild(shown);
+          input.value = '';
+          menu.hidden = true;
+        });
+        menu.appendChild(opt);
+      }
+    });
+  }
+  // Some ATS widgets submit on their own; the filler must swallow that while it fills.
+  // The submit button's id shadows form.submit, so call the prototype method directly.
+  const form = document.getElementById('application');
+  if (location.hash === '#autosubmit') {
+    document.getElementById('email').addEventListener('input', () => HTMLFormElement.prototype.submit.call(form));
+  }
+  if (location.hash === '#autorequest') {
+    form.noValidate = true;
+    document.getElementById('email').addEventListener('input', () => form.requestSubmit());
+  }
+  // The filler's browser must abort every LinkedIn request, whatever starts it.
+  if (location.hash === '#linkedinprobe') {
+    fetch('https://www.linkedin.com/robots.txt', { mode: 'no-cors' }).catch(() => {});
+    const img = new Image();
+    img.src = 'https://px.lnkd.in/probe.gif';
+    try { new WebSocket('wss://realtime.www.linkedin.com/socket'); } catch (e) {}
+  }
+  // A page that moves to a new document on its own (a script redirect, not a submit).
+  if (location.hash === '#leave') {
+    document.getElementById('email').addEventListener('input', () => { location.href = location.pathname + '?left=1'; });
+  }
+  // An SPA form that rewrites its URL while filling is still the same form.
+  if (location.hash === '#pushstate') {
+    document.getElementById('first_name').addEventListener('input', () => history.pushState({}, '', '?step=2#pushstate'));
+  }
+  if (location.hash === '#autodelay') {
+    form.noValidate = true;
+    document.getElementById('email').addEventListener('input', () => setTimeout(() => form.requestSubmit(), 300));
+  }
+  if (location.hash === '#autoclick') {
+    form.noValidate = true;
+    document.getElementById('email').addEventListener('input', () => document.getElementById('submit').click());
+  }
+</script>
+</body>
+</html>

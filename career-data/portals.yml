@@ -1,0 +1,246 @@
+# career-ops scanner config for the owner (CAREER_OPS_ROOT points at career-data/).
+# Format reference: vendor/career-ops/templates/portals.example.yml.
+# This is the loose first pass. src/job_hunt/rank.py is the strict second gate and the only ranking.
+
+max_posting_age_days: 30
+
+title_filter:
+  positive:
+    - "Flutter"
+    - "Dart"
+    - "React"
+    - "Next.js"
+    - "Angular"
+    # word: so "Trust" titles do not match.
+    - "word:Rust"
+    - "Tauri"
+    - "Frontend"
+    - "Front-end"
+    - "Front End"
+    - "Full Stack"
+    - "Fullstack"
+    - "Full-Stack"
+    - "Web Developer"
+    - "Web Engineer"
+    - "JavaScript"
+    - "TypeScript"
+    - "Node"
+    - "Mobile Engineer"
+    - "Mobile Developer"
+    - "App Developer"
+    - "Roblox"
+    - "Luau"
+    - "Software Engineer"
+    - "Software Developer"
+    - "Product Engineer"
+  negative:
+    - "word:Intern"
+    - "word:Interns"
+    - "Internship"
+    - "Junior"
+    - "word:Jr"
+    - "Graduate"
+    - "Trainee"
+    - "Apprentice"
+    - "Entry Level"
+    # word: so "Community" titles survive.
+    - "word:Unity"
+    - "Unreal"
+    - "Manager"
+    - "Director"
+    - "Head of"
+    - "Data Engineer"
+    - "Data Scientist"
+    - "Machine Learning"
+    - "DevOps"
+    - "Site Reliability"
+    - "Security Engineer"
+    - "Salesforce"
+    - "word:SAP"
+    - "Embedded"
+    - "Firmware"
+
+location_filter:
+  # Named home regions win over block, so "US or Europe" survives.
+  always_allow:
+    - "Croatia"
+    - "Hrvatska"
+    - "Zagreb"
+    - "Europe"
+    - "EMEA"
+    - "European Union"
+    - "EU"
+    - "Worldwide"
+    - "Anywhere"
+    - "Global"
+  block:
+    - "United States"
+    - "USA"
+    - "US"
+    - "Canada"
+    - "LATAM"
+    - "Latin America"
+    - "North America"
+    - "Americas"
+    - "Brazil"
+    - "Mexico"
+    - "India"
+    - "APAC"
+    - "Asia"
+    - "Australia"
+    - "New Zealand"
+    - "Philippines"
+    - "United Kingdom"
+    - "UK"
+  # Remote only: an office location must say Remote or a covering region to pass.
+  allow:
+    - "Remote"
+    - "Croatia"
+    - "Europe"
+    - "EMEA"
+    - "EU"
+    - "Worldwide"
+    - "Anywhere"
+    - "Global"
+
+country_eligibility_filter:
+  exclusionary:
+    - "must be located in the united states"
+    - "must reside in the united states"
+    - "us-based candidates only"
+    - "authorized to work in the us"
+    - "authorized to work in the united states"
+    - "must be based in the us"
+    - "us residents only"
+    - "canada only"
+  inclusive:
+    - "europe"
+    - "emea"
+    - "worldwide"
+    - "anywhere in the world"
+    - "croatia"
+
+# Board feeds. Each board's terms (checked 2026-11-12) allow personal use with a link back and the source named;
+# the shortlist in shortlists/ carries both. Daily runs stay under every stated rate limit (Remotive asks for at most 4 a day).
+job_boards:
+  - name: Himalayas
+    provider: himalayas
+    # Search endpoint (vendor/VENDORED.md, JH-2): newest-first matches per query, 20 per page, so max_pages 6 =
+    # the 120 newest per query and at most 30 requests a run for the five queries. The match is loose (descriptions
+    # count); title_filter and rank.py do the real gating. Its data refreshes daily, so one scan a day is enough.
+    queries:
+      - flutter
+      - react
+      - angular
+      - rust
+      - full stack
+    # Only jobs open to Croatia, worldwide ones included (checked 2026-12-04), so the newest pages per query are not
+    # spent on US-only roles. Terms re-read 2026-12-04 (the owner's private site notes): the public API is allowed (clause 30A).
+    country: HR
+    max_pages: 6
+    enabled: true
+  # justjoin.it: never enable. Its user terms of 4 November 2026, point 11.3: nobody may automatically extract any
+  # data from the site without written consent, and robots.txt disallows the /api/ path the provider reads (both
+  # read 2026-12-04). Jobs come from the site's own e-mail alerts instead (the owner's private site notes). Change only after a written yes.
+  - name: JustJoin.it
+    provider: justjoin
+    careers_url: https://justjoin.it/job-offers/all-locations
+    enabled: false
+  # Wellfound has no entry on purpose: no public job feed, and its terms bar harvesting its content (the owner's private site notes).
+  - name: Remotive
+    provider: remotive
+    enabled: true
+  - name: RemoteOK
+    provider: remoteok
+    enabled: true
+  - name: We Work Remotely
+    provider: weworkremotely
+    enabled: true
+  - name: Hacker News "Who is hiring?"
+    provider: hackernews
+    enabled: true
+
+# Public Greenhouse and Lever boards of remote-friendly employers, each verified live on 2026-11-12.
+tracked_companies:
+  - name: GitLab
+    careers_url: https://job-boards.greenhouse.io/gitlab
+    api: https://boards-api.greenhouse.io/v1/boards/gitlab/jobs
+    enabled: true
+  - name: Grafana Labs
+    careers_url: https://job-boards.greenhouse.io/grafanalabs
+    api: https://boards-api.greenhouse.io/v1/boards/grafanalabs/jobs
+    enabled: true
+  - name: Mozilla
+    careers_url: https://job-boards.greenhouse.io/mozilla
+    api: https://boards-api.greenhouse.io/v1/boards/mozilla/jobs
+    enabled: true
+  - name: Twilio
+    careers_url: https://job-boards.greenhouse.io/twilio
+    api: https://boards-api.greenhouse.io/v1/boards/twilio/jobs
+    enabled: true
+  - name: Coinbase
+    careers_url: https://job-boards.greenhouse.io/coinbase
+    api: https://boards-api.greenhouse.io/v1/boards/coinbase/jobs
+    enabled: true
+  - name: Samsara
+    careers_url: https://job-boards.greenhouse.io/samsara
+    api: https://boards-api.greenhouse.io/v1/boards/samsara/jobs
+    enabled: true
+  - name: PagerDuty
+    careers_url: https://job-boards.greenhouse.io/pagerduty
+    api: https://boards-api.greenhouse.io/v1/boards/pagerduty/jobs
+    enabled: true
+  - name: Airtable
+    careers_url: https://job-boards.greenhouse.io/airtable
+    api: https://boards-api.greenhouse.io/v1/boards/airtable/jobs
+    enabled: true
+  - name: Calendly
+    careers_url: https://job-boards.greenhouse.io/calendly
+    api: https://boards-api.greenhouse.io/v1/boards/calendly/jobs
+    enabled: true
+  - name: Netlify
+    careers_url: https://job-boards.greenhouse.io/netlify
+    api: https://boards-api.greenhouse.io/v1/boards/netlify/jobs
+    enabled: true
+  - name: Vercel
+    careers_url: https://job-boards.greenhouse.io/vercel
+    api: https://boards-api.greenhouse.io/v1/boards/vercel/jobs
+    enabled: true
+  - name: Duolingo
+    careers_url: https://job-boards.greenhouse.io/duolingo
+    api: https://boards-api.greenhouse.io/v1/boards/duolingo/jobs
+    enabled: true
+  - name: Roblox
+    careers_url: https://job-boards.greenhouse.io/roblox
+    api: https://boards-api.greenhouse.io/v1/boards/roblox/jobs
+    enabled: true
+  - name: Datadog
+    careers_url: https://job-boards.greenhouse.io/datadog
+    api: https://boards-api.greenhouse.io/v1/boards/datadog/jobs
+    enabled: true
+  - name: GoHighLevel
+    careers_url: https://jobs.lever.co/gohighlevel
+    enabled: true
+  - name: JumpCloud
+    careers_url: https://jobs.lever.co/jumpcloud
+    enabled: true
+  - name: Spotify
+    careers_url: https://jobs.lever.co/spotify
+    enabled: true
+  - name: Neon
+    careers_url: https://jobs.lever.co/neon
+    enabled: true
+  - name: Outreach
+    careers_url: https://jobs.lever.co/outreach
+    enabled: true
+  # Terms checked 2026-11-25. The jobs live on a Teamtailor career site, read through its public jobs.rss feed.
+  # careers.sumsub.com/robots.txt disallows only /app/, /messages/, /messenger/, /facebook/tab/, /jobs/internal/
+  # (and everything for the aihitdata bot), with "Content-Signal: search=yes, ai-train=no, ai-input=yes". The site's
+  # footer links only a cookie policy. Sumsub's Terms of Use (sumsub.com/terms-of-use, last updated 1 December 2021)
+  # ban "any use of data mining, robots, or similar data gathering and extraction tools", but they "only govern
+  # website visitors' ... use of the Sumsub website (sumsub.com) and Sumsub's public-facing website (prooface.ai)",
+  # so this feed is read once a day and nothing on sumsub.com itself is fetched.
+  - name: Sumsub
+    provider: teamtailor
+    careers_url: https://careers.sumsub.com/jobs
+    enabled: true

@@ -1,0 +1,27 @@
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Daily shortlists (the owner's choice 2026-11-12: output stays local, the vault keeps only what he acts on).
+shortlists/
+
+# career-ops working data: scan history, inbox, reports. Machine state, rebuilt by the scanner.
+career-data/data/
+career-data/.env
+# Personal CV text generated from the vault Master CV note, and the PDFs copied for the form filler.
+career-data/cv.md
+career-data/output/
+
+# Built CV artifacts.
+cv/cv-*.html
+cv/cv.html
+cv/.export-tmp.html
+cv/.measure.html
+cv/out/
+
+vendor/career-ops/node_modules/
+.scratch/
+
+# Tray app build output (app/).
+app/target/
+app/gen/

@@ -1,0 +1,54 @@
+# stack.toml: what work the person wants and can do honestly. Lives in the home folder (JOB_HUNT_HOME).
+# Placeholders only. It plays the part that the "Pick rule" table plays in APPLY.md for the repo owner, but it is
+# written from the person's own answers in ONBOARDING.md, never copied from anyone else's stack.
+# Rank's built-in stack regex in src/job_hunt/rank.py is one person's preset and is not read from this file.
+
+[meta]
+confirmed_on = ""            # YYYY-MM-DD the person confirmed this file
+
+[levels]
+# Each technology sits in exactly one list, from what the person has really built (Master CV backs each one).
+# core: a role may be built around it.  supporting: may be used next to core work, never the main job.
+# short: has touched it briefly, skip roles built around it.  outside: skip when a must-have.
+core = ["ExampleLang", "ExampleFramework"]
+supporting = ["ExampleDatabase"]
+short = []
+outside = ["ExampleOtherLang"]
+
+[years]
+# Years of hands-on experience per technology, from the Master CV. A posting that asks for more is skipped.
+ExampleLang = 3
+ExampleFramework = 2
+ExampleDatabase = 1
+
+[roles]
+# Titles the person wants (matched in the posting, any case).
+want = ["Example Developer", "Example Engineer"]
+# Titles to skip outright.
+skip = ["Intern", "Junior", "Graduate"]
+# Seniority the person applies at. Anything above or below is skipped.
+min_level = "mid"            # junior | mid | senior | lead
+max_level = "senior"
+skip_above_level_words = ["staff", "principal", "architect", "director", "head of"]
+
+[work]
+remote_only = true           # false means onsite or hybrid within commuting distance is fine
+onsite_cities = []           # used only when remote_only = false
+contract_types = ["contract", "full-time"]   # contract | full-time | part-time | freelance
+skip_domains = []            # e.g. ["gambling", "defense"], the person's own exclusions
+prefer_domains = []
+
+[language]
+# A posting needing a working language that is not in profile.toml [languages] is skipped.
+required_working_languages = ["English"]
+
+[practices]
+# Architecture patterns and engineering practices never skip a role, but the AI tells the person what the
+# posting valued that the Master CV does not show ("Brush up" lines in the applications log).
+never_skip_for_practice = true
+
+[boards]
+# Where the AI looks, in the person's own logged-in browser. Free text, one site per entry.
+# Each site's own terms are read before use: no scraping behind a login, no bulk reading.
+use = ["weworkremotely.com", "himalayas.app", "remotive.com", "remoteok.com", "linkedin.com/jobs"]
+avoid = []

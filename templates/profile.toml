@@ -1,0 +1,77 @@
+# profile.toml: who the person is and what they allowed. Lives in the home folder (JOB_HUNT_HOME,
+# default %APPDATA%\JobHunt on Windows, ~/.job-hunt elsewhere), never in the repo. Every value below is a placeholder (Alex Example is fake):
+# ONBOARDING.md replaces each one with something the person said. A value that still reads "Example"
+# or "[FILL]" was never confirmed, and FRIEND-APPLY.md refuses to start while any is left.
+
+[meta]
+onboarded = false            # the AI sets true only after the person confirmed every file (ONBOARDING.md step 12)
+onboarded_on = ""            # YYYY-MM-DD
+tool_used = ""               # which AI app did the interview, so a later session knows who wrote what
+
+[person]
+full_name = "Alex Example"
+preferred_name = "Alex"
+email = "alex@example.com"   # the address forms and employers get
+phone = ""                   # optional: empty means "leave phone fields blank"
+city = "Springfield"
+country = "Exampleland"
+timezone = "UTC+0"
+
+[links]
+# Only links the person gave. An empty string means "none": the AI never searches for one.
+github = ""
+linkedin = ""
+portfolio = ""
+other = []
+
+[eligibility]
+# Used by the eligibility gate. Plain facts, as the person stated them.
+based_in = "Exampleland"
+citizenships = ["Exampleland"]
+# Places where the person may work without sponsorship, e.g. their own country, a bloc they are a citizen of.
+can_work_in = ["Exampleland"]
+# Places where they need a visa or permit they do not have. Anything not in can_work_in counts as this.
+needs_sponsorship_in = []
+requires_sponsorship_anywhere = false
+willing_to_relocate = false
+works_as = "contractor"      # contractor | employee | either (what the person can be hired as, per their own country)
+
+[languages]
+# Level words: native, fluent, professional, conversational, basic. Only these languages count as "working languages".
+spoken = [
+  { name = "Exampleish", level = "native" },
+  { name = "English", level = "fluent" },
+]
+
+[pay]
+# The floor below which the AI never applies (a posting whose range ends under it is skipped).
+floor_amount = 0             # 0 means "not set yet": FRIEND-APPLY.md refuses to apply until it is a real number
+currency = "USD"
+period = "hour"              # hour | month | year
+# What to type into an expected-pay field when the form wants a figure and states no range.
+default_expected = 0
+state_current_pay = false    # false: current pay is never stated on a form
+
+[availability]
+start = "2 weeks"            # the person's words
+notice_period = "none"
+hours_per_week = 40
+overlap_hours_note = ""      # e.g. "UTC+0, can overlap with US mornings"
+
+[permissions]
+# The one switch that decides whether the AI may click the final Submit. Default is the safe one.
+apply_mode = "fill-only"     # fill-only: the AI fills the form, the person clicks Submit | submit: the AI clicks Submit itself
+granted_quote = ""           # the person's own words granting "submit", copied exactly. Empty while fill-only.
+granted_on = ""              # YYYY-MM-DD of that answer
+revoked_on = ""              # set when the person takes it back; apply_mode goes back to fill-only the same minute
+
+[limits]
+# Daily caps count every final click or filled-and-handed-over form. Small on purpose.
+max_applications_per_day = 5
+max_per_employer_per_7_days = 1
+
+[paths]
+notes_dir = "notes"          # relative to the home folder; may point at a notes app folder (e.g. an Obsidian vault)
+master_cv = "cv.md"
+form_answers = "form-answers.md"
+applications_log = "applications.md"

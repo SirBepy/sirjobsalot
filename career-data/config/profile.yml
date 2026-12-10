@@ -1,0 +1,8 @@
+# career-ops profile. The scanner reads only location.country (country-eligibility filter).
+# Facts for CVs and form answers come from the vault note "Job Hunt - Master CV", never from here.
+candidate:
+  full_name: "Alex Example"
+location:
+  country: "Croatia"
+  city: "Springfield"
+  timezone: "CET"

@@ -1,0 +1,8 @@
+[
+  {"rank": 1, "score": 115, "tier": 1, "title": "Senior React Developer", "company": "Zephyr", "location": "Europe", "compensation": "",
+   "posted": "2026-11-18", "sources": [{"name": "Remotive", "url": "https://remotive.com/jobs/react-1"}], "reasons": ["tier 1"]},
+  {"rank": 2, "score": 90, "tier": 4, "title": "Data Engineer", "company": "Gamma", "location": "Worldwide", "compensation": "$100k",
+   "posted": "2026-11-18", "sources": [{"name": "Himalayas", "url": "https://himalayas.app/jobs/data-2"}], "reasons": []},
+  {"rank": 3, "score": 100, "tier": 1, "title": "Frontend Engineer", "company": "Delta", "location": "Worldwide", "compensation": "",
+   "posted": "2026-11-18", "sources": [{"name": "Remote OK", "url": "https://remoteok.com/jobs/fe-3"}], "reasons": ["tier 1"]}
+]

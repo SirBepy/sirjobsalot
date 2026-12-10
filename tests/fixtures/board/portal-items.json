@@ -1,0 +1,6 @@
+[
+  {"source": "toptal", "title": "Senior React Engineer", "company": "Acme", "url": "https://example.com/toptal/1?utm_source=x",
+   "location": "Remote", "pay": "$70/h", "posted": "2026-11-18", "snippet": "Build a dashboard.", "found_at": "2026-11-19T10:00:00Z"},
+  {"source": "proxify", "title": "Flutter Developer", "company": "Beta", "url": "https://example.com/proxify/2",
+   "location": "Europe", "pay": "$25/h", "posted": "2026-11-17", "snippet": "Mobile app.", "found_at": "2026-11-18T10:00:00Z"}
+]
