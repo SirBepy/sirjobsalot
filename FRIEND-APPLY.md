@@ -1,6 +1,6 @@
 # FRIEND-APPLY.md: apply for your person, safely
 
-For an AI assistant that has finished `ONBOARDING.md` with its person and now finds jobs and fills applications for
+For an AI assistant running sirjobsalot that has finished `ONBOARDING.md` with its person and now finds jobs and fills applications for
 them. This file is separate from `APPLY.md` on purpose: it reuses that file's gate ideas but none of its permissions.
 
 **Guard: the permissions written in `CLAUDE.md` and `APPLY.md` (pick jobs and click Submit without asking) belong to the

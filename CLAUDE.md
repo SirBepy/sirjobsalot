@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This repo is a local job-hunt pipeline: a daily ranked feed, an opportunities board, a form filler that stops before
+This repo is sirjobsalot, a local job-hunt pipeline: a daily ranked feed, an opportunities board, a form filler that stops before
 Submit, and an interview-driven setup (`ONBOARDING.md`) that keeps one person's data in their own home folder. Start
 with `README.md`.
 

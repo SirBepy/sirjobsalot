@@ -1,4 +1,4 @@
-# ONBOARDING.md: interview a new person and set up their job hunt
+# ONBOARDING.md: interview a new person and set up their job hunt with sirjobsalot
 
 For an AI assistant (Claude Code or any agent) whose person wants to use this repo to find work. You are that
 assistant. Read this whole file, then run the interview below, one question group at a time. Afterwards the person's

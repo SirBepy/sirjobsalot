@@ -13,7 +13,7 @@
   // What a board with an empty home shows instead of its lists: what happens next, what to tell the AI, where it lands.
   function firstRun(p) {
     const here = p.home.exists;
-    return '<h2 id="ftitle">Set up your job hunt</h2>'
+    return '<h2 id="ftitle">Set up sirjobsalot</h2>'
       + '<p class="lede">Your AI assistant interviews you for about half an hour: your work history, stack, pay floor and where you can work.</p>'
       + '<p>It saves your answers in a folder on this computer, and this board fills in from them. Nothing is sent to anyone.</p>'
       + (p.home.restart ? `<p class="fnote"><i class="ph ph-info" aria-hidden="true"></i><span>${esc(RESTART)}</span></p>` : '')

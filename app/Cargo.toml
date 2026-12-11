@@ -1,7 +1,7 @@
 [package]
 name = "job-hunt-app"
 version = "0.1.0"
-description = "Tray app for the job-hunt board: shows it in its own window and runs its server"
+description = "Tray app for the sirjobsalot board: shows it in its own window and runs its server"
 edition = "2021"
 publish = false
 

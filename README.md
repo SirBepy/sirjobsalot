@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/readme/banner.png" alt="job-hunt: your AI finds the jobs, you stay in charge of what gets sent" width="100%">
+  <img src="docs/readme/banner.png" alt="sirjobsalot: your AI finds the jobs, you stay in charge of what gets sent" width="100%">
 </p>
 
-<p align="center"><b>A local job-hunt pipeline you run with your own AI assistant: it finds and ranks remote jobs, you decide what gets sent.</b></p>
+<p align="center"><b>sirjobsalot is a local job-hunt pipeline you run with your own AI assistant: it finds and ranks remote jobs, you decide what gets sent.</b></p>
 
 <p align="center">
   <a href="#-use-it-for-yourself">Use it for yourself</a> ·
@@ -26,7 +26,7 @@
 ## What is this
 
 Job hunting is mostly the same chores every day: scan boards, skip what does not fit, type your details into yet
-another form. job-hunt hands the chores to your AI assistant and keeps you in the loop. A daily scan ranks new remote
+another form. sirjobsalot hands the chores to your AI assistant and keeps you in the loop. A daily scan ranks new remote
 postings against your stack, a local board shows what was picked, what was sent and what still needs you, and a form
 filler types your answers into an application and **stops before Submit**.
 
@@ -78,8 +78,8 @@ filler, and an AI assistant that can read files and run commands (for example Cl
 
 1. **Get the code and install**
    ```
-   git clone <this repo's URL>
-   cd job-hunt-public
+   git clone https://github.com/SirBepy/sirjobsalot.git
+   cd sirjobsalot
    uv sync
    ```
 2. **Create your home folder** from the fake-person templates and put it in use

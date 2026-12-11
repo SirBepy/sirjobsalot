@@ -1,7 +1,7 @@
 [project]
 name = "job-hunt"
 version = "0.1.0"
-description = "Remote job pipeline: daily feed, board, form filler that stops before Submit"
+description = "sirjobsalot, a remote job pipeline: daily feed, board, form filler that stops before Submit"
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = []

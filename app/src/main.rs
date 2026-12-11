@@ -1,4 +1,4 @@
-//! Job Hunt in the tray: shows the board page in its own window, keeps its server running and counts what needs the owner.
+//! sirjobsalot in the tray: shows the board page in its own window, keeps its server running and counts what needs the owner.
 //!
 //! The page is the board's own, loaded from 127.0.0.1 with no access to the app (no capability is granted to it).
 //! Closing the window destroys it, so only the tray stays in memory.
