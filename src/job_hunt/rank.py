@@ -9,10 +9,10 @@ second gate and the only place ranking happens, so the rules the owner agreed on
 - intern, junior, graduate and Unity roles are dropped;
 - frontend first (frontend, React, Next.js, Angular, Flutter, mobile, and Rust/Tauri, which the owner made core on
   2026-12-04), then full-stack/web, then Roblox, then any other engineering title; a full-stack title ranks as full
-  stack even when it names React (the owner, 2026-11-16: every frontend job before any full-stack one);
+  stack even when it names React (every frontend job ranks before any full-stack one);
 - contract and full-time roles both stay, contract gets a small bonus.
 
-`stack_skip` is the separate rule for what Claude may pick and send by itself (the owner's private apply notes "Pick rule"). It never drops a
+`stack_skip` is the stricter title rule for roles worth applying to. It never drops a
 posting from the shortlist or the board: it only marks it.
 """
 
@@ -110,8 +110,8 @@ NOT_A_JOB = re.compile(r"^\s*(i'm|i am|my name is|hi,? i)\b", re.I)
 EMPTY_LOCATION = re.compile(r"^\s*(n/?a|none|unknown|-|tbd)?\s*$", re.I)
 
 
-# The owner, 2026-12-04, letting Claude send by itself: "pick only things that are in my stack, things that i could even do
-# without ai". These read a title only; the owner's private apply notes has Claude judge the posting's must-haves the same way.
+# These read a title only, so they keep a role only when it is in the person's own stack; the posting's must-haves are
+# judged separately.
 # "Senior/Staff" offers the senior level too, so it is cut out before the level check.
 _EITHER_LEVEL = re.compile(r"\bsenior\s*(/|or)\s*(staff|principal)\b|\b(staff|principal)\s*(/|or)\s*senior\b")
 _ABOVE_LEVEL = re.compile(r"\b(staff|principal|architect|manager|director|head|vp|vice president|supervisor)\b")

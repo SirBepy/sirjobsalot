@@ -1,8 +1,8 @@
-"""Lists the jobs Claude may pick by itself from the local shortlists and the Toptal and Proxify finds.
+"""Lists the jobs that pass the stack, board and log rules, from the local shortlists and the Toptal and Proxify finds.
 
-the owner's private apply notes has Claude pick and send without the owner pressing Apply. This command takes out what must never go out: titles
-outside his stack (`rank.stack_skip`), jobs he marked Reject or Later or archived on the board, and jobs the vault
-applications log already shows as handled. A listed job is only a candidate: its posting still goes through the submit gate.
+This command takes out what must never be applied to: titles outside the stack (`rank.stack_skip`), jobs marked Reject or
+Later or archived on the board, and jobs the applications log already shows as handled. It only lists candidates and sends
+nothing; the person submits every application themselves.
 
 Run it in the main checkout (its inputs are gitignored). It never touches the network and writes nothing.
 
@@ -10,7 +10,7 @@ Run it in the main checkout (its inputs are gitignored). It never touches the ne
     uv run python -m job_hunt.autopick --candidates .scratch/justjoin-candidates.json
 
 `--candidates` judges only the jobs in that file (a list of `{"title", "company", "url", "location"}` read from a
-site that has no feed, see the owner's private site notes) against the same stack, board and log rules.
+site that has no feed) against the same stack, board and log rules.
 """
 
 from __future__ import annotations

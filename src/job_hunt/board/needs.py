@@ -2,7 +2,7 @@
 
 One JSON file under career-data/data/ (gitignored: it holds personal links), items in the order to do them. The list
 order is the file order. An entry with a mistake is reported and left in the file untouched; a file that cannot be read
-at all is never written over. A link goes on the list only after it was verified safe (the owner, 2026-12-06), so adding one
+at all is never written over. A link goes on the list only after it was verified safe, so adding one
 says how.
 
 Usage:

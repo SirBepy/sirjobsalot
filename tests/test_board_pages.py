@@ -500,7 +500,7 @@ def test_the_platform_block_counts_profiles_and_a_missing_note_says_what_to_add(
     said = text(run("platcell", platforms=PLATFORMS))
     assert "1 job platforms with your profile" in said and "1 more sends jobs, 1 planned" in said
     empty = text(run("platcell", platforms=[]))
-    assert "Job Hunt - Platforms" in empty and "0 job platforms with your profile" in empty
+    assert "notes/platforms.md" in empty and "0 job platforms with your profile" in empty
 
 
 def test_a_board_with_nothing_on_it_says_so_instead_of_counting_zeros():

@@ -1,14 +1,14 @@
-"""The replies employers sent, stored with their scan results for the board's job panel (the owner's private mail notes "Store and scan").
+"""The replies employers sent, stored with their scan results for the board's job panel.
 
 career-data/data/followup.json is gitignored: it holds mail text. Only this command writes it; the board reads it.
-Besides the mails it keeps the reply drafts, the posting texts saved when a form was sent (the owner's private apply notes) and the
+Besides the mails it keeps the reply drafts, the posting texts saved when a form was sent and the
 domain registration dates already looked up.
 
     uv run python -m job_hunt.followup add BATCH.json [--root DIR] [--no-lookup]
     uv run python -m job_hunt.followup rescan [--root DIR] [--no-lookup]
     uv run python -m job_hunt.followup posting --url URL --company NAME --role TITLE --file TEXT.txt [--root DIR]
 
-BATCH.json is {"mails": [...], "drafts": [...]}; the owner's private mail notes "Store and scan" lists the fields.
+BATCH.json is {"mails": [...], "drafts": [...]}.
 """
 
 from __future__ import annotations
@@ -188,7 +188,7 @@ def report(mails: list[dict]) -> str:
         if mail.get("action"):
             lines.append(f"  to do: {mail['action']['summary']}")
             if mail["action"].get("link") and not mail["action"].get("checked"):
-                lines.append("  no button: the link has no \"checked\" note yet (the owner's private mail notes \"Safety checks\")")
+                lines.append("  no button: the link has no \"checked\" note yet")
         lines += [f"  note: {note}" for note in result["notes"]]
     return "\n".join(lines) or "no mails"
 

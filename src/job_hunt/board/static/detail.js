@@ -112,7 +112,7 @@
     return `<h3>What we sent</h3>${note}<dl><dt>CV</dt><dd>${s.cv ? esc(s.cv) : '<span class="unk">not stored</span>'}</dd></dl>${answers}`;
   }
 
-  // What the employer valued that the owner should refresh (the owner's private apply notes "Brush up").
+  // What the employer valued that the owner should refresh.
   const brush = (list) => (list.length
     ? `<h3>Brush up before they call</h3><ul class="said">${list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
 

@@ -24,7 +24,7 @@ STATUS_ADDRESS = re.compile(r"(?<![\w@./-])(?:https?://)?(?:[\w-]{1,63}\.){1,10}
 
 
 def answer_entries(log_text: str) -> list[dict]:
-    """The "Submitted answers" entries of the vault note (the owner's private apply notes "Log every submission")."""
+    """The "Submitted answers" entries of the vault note."""
     out: list[dict] = []
     entry = None
     for line in log_text.splitlines():

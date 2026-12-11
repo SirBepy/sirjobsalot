@@ -135,18 +135,18 @@ job_boards:
       - rust
       - full stack
     # Only jobs open to Croatia, worldwide ones included (checked 2026-12-04), so the newest pages per query are not
-    # spent on US-only roles. Terms re-read 2026-12-04 (the owner's private site notes): the public API is allowed (clause 30A).
+    # spent on US-only roles. Terms re-read 2026-12-04: the public API is allowed (clause 30A).
     country: HR
     max_pages: 6
     enabled: true
   # justjoin.it: never enable. Its user terms of 4 November 2026, point 11.3: nobody may automatically extract any
   # data from the site without written consent, and robots.txt disallows the /api/ path the provider reads (both
-  # read 2026-12-04). Jobs come from the site's own e-mail alerts instead (the owner's private site notes). Change only after a written yes.
+  # read 2026-12-04). Jobs come from the site's own e-mail alerts instead. Change only after a written yes.
   - name: JustJoin.it
     provider: justjoin
     careers_url: https://justjoin.it/job-offers/all-locations
     enabled: false
-  # Wellfound has no entry on purpose: no public job feed, and its terms bar harvesting its content (the owner's private site notes).
+  # Wellfound has no entry on purpose: no public job feed, and its terms bar harvesting its content.
   - name: Remotive
     provider: remotive
     enabled: true

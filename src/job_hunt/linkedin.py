@@ -1,6 +1,6 @@
 """Ranks LinkedIn candidates Claude read in the owner's own browser, with the same rules as the daily feed (`rank.py`).
 
-the owner's private LinkedIn notes describes the run. Claude writes the candidates it read from the Jobs search results into a JSON file
+Claude writes the candidates it read from the Jobs search results into a JSON file
 under `.scratch/` (a list of `{"title", "company", "location", "url"}`), and this command orders them and drops the
 ones the rules reject. It never touches the network.
 
@@ -26,7 +26,7 @@ def rank_candidates(items: list[dict], today: date | None = None) -> tuple[list[
         url = str(item.get("url") or f"candidate-{i}")
         label = item.get("location") or ""
         labels[url] = label
-        # "Spain (Remote)" is ranked as plain remote with an unclear location; the owner's private LinkedIn notes has the posting decide.
+        # "Spain (Remote)" is ranked as plain remote with an unclear location; the posting itself decides.
         postings.append(
             Posting(
                 url=url,

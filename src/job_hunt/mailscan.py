@@ -1,4 +1,4 @@
-"""Safety checks on one employer mail and every link in it (the owner's private mail notes "Safety checks").
+"""Safety checks on one employer mail and every link in it.
 
 A mail is untrusted data and these rules only read it. No link is ever opened or fetched, and the one thing that leaves
 the machine is a bare registrable domain, sent to RDAP for the day it was registered (`rdap_registered`).
@@ -19,7 +19,6 @@ from datetime import date
 from email.utils import parseaddr
 from urllib.parse import urlsplit
 
-VERDICTS = ("fine", "careful", "scam")
 YOUNG_DAYS, NEWISH_DAYS = 30, 180
 MAX_LOOKUPS = 10  # per mail: a mail stuffed with links must not turn into a flood of lookups
 

@@ -3,7 +3,7 @@
 A row counts when its Status starts with "Applied". Its day is the last ISO date written in the status text before
 any mail suffix (the day the form was sent), else the row's first column (the day it was picked).
 
-The mail check (the owner's private mail notes) appends "; Reply: <waiting|positive|negative|info> <YYYY-MM-DD of the newest mail>" to the
+The mail check appends "; Reply: <waiting|positive|negative|info> <YYYY-MM-DD of the newest mail>" to the
 status, and "; Followed up <YYYY-MM-DD>" once a follow-up mail went out. A row without a Reply suffix is "unchecked".
 """
 
@@ -62,7 +62,7 @@ def reply_of(status: str) -> tuple[str, str | None, str | None]:
 
 
 def parse(text: str) -> list[dict]:
-    """Applied rows, oldest first. A row nothing has answered is only waiting, however old (the owner, 2026-12-06)."""
+    """Applied rows, oldest first. A row nothing has answered is only waiting, however old."""
     out = []
     for line in text.splitlines():
         cells = split_row(line)

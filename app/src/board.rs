@@ -185,7 +185,7 @@ impl Keeper {
                     return Status::Starting; // ours, too busy to answer in time
                 }
                 Status::Blocked(format!(
-                    "Port {} is held by another program, or by a board server started before this app (the Conductor supervisor entry job-hunt:uv). Stop it and the board starts here by itself.",
+                    "Port {} is held by another program, or by a board server started before this app. Stop it and the board starts here by itself.",
                     self.port
                 ))
             }

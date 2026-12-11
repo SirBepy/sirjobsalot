@@ -8,7 +8,7 @@
     ['waiting', 'Waiting on you'], ['feed', 'Sends us jobs, no profile'], ['comps', 'Competition sources, read by hand'],
     ['out', 'Found, not scanned'],
   ];
-  const NO_NOTE = 'No platforms listed yet. Add the vault note Job Hunt - Platforms to list them.';
+  const NO_NOTE = 'No platforms listed yet. Add notes/platforms.md to your home folder to list them.';
   const ROW_ICONS = 2; // what the row's icon column holds
 
   // "Remote OK" and "RemoteOK" are one platform, as on the server.

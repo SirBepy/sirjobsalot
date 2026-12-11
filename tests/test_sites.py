@@ -1,4 +1,4 @@
-"""The three sites set up on 2026-12-04 (the owner's private site notes): which of them may be read by the scanner."""
+"""The three sites set up on 2026-12-04: which of them may be read by the scanner."""
 
 import re
 from pathlib import Path

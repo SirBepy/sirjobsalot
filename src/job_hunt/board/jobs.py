@@ -24,7 +24,7 @@ OUTCOMES = ("applied", "waiting", "check", "blocked", "closed", "skipped", "queu
 PROGRESS = {"applied": 0, "waiting": 1, "check": 1, "blocked": 1, "closed": 1, "skipped": 1, "other": 1, "queued": 2}
 ATS_BOARDS = ("greenhouse", "lever", "ashby")  # the employer's own application system, not a job board
 COMPETITION_SOURCES = ("itch.io",)
-# A Blocked reason saying the job itself is gone. the owner's private apply notes writes "closed: <reason>"; the rest are older wordings.
+# A Blocked reason saying the job itself is gone. The apply log writes "closed: <reason>"; the rest are older wordings.
 # Anchored at the start: "one application per employer, the other role was filled" is not a closed job. Neither is
 # "closed to applicants outside the US", which is about who may apply.
 CLOSED = re.compile(r"closed(?::\s*|(?=\s*(?:\(|$)))|(?=posting (?:is )?(?:closed|gone|expired|removed|filled)\b(?!\s+(?:to|for|outside)\b)"
@@ -54,7 +54,7 @@ def log_outcome(status: str) -> tuple[str, str]:
         if gone:
             said = reason[gone.end():].strip()
             return "closed", "Position filled or closed" + (f": {said}" if said and not said.startswith("(") else f" {said}".rstrip())
-        # the owner's private apply notes logs a posting dropped by the pick rule as "Blocked: stack: <reason>": a skip, not a wall.
+        # The apply log records a posting dropped by the pick rule as "Blocked: stack: <reason>": a skip, not a wall.
         if reason.casefold().startswith("stack:"):
             return "skipped", "Outside your stack: " + reason[6:].strip()
         return "blocked", reason or status
